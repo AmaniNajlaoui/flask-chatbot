@@ -2,7 +2,7 @@
 
 Voice-enabled AI co-pilot for navigation, weather, traffic, and nearby places — built with Flask, Google Gemini, and LangChain.
 
-![Autonomous Driving Assistant screenshot](docs/app-screenshot.png)
+![Autonomous Driving Assistant — nearby restaurant search in Loos, France](docs/app-screenshot.png)
 
 ## Features
 
