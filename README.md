@@ -64,9 +64,9 @@ http://127.0.0.1:8000/?lat=50.6292&lon=3.0573
 
 ## Example Prompts
 
+- "Hi, I'm hungry" → finds nearby restaurants based on your GPS
 - "How is the weather?"
 - "What's the traffic like?"
-- "Find nearby restaurants"
 - "Take me to the nearest hospital"
 
 ## License
