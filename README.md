@@ -1,34 +1,22 @@
-# Flask Chatbot
+# Autonomous Driving Assistant
 
-A simple web chatbot built with Flask and Hugging Face Transformers.
-It uses `facebook/blenderbot-400M-distill` to generate responses and serves a browser-based chat UI.
+Voice-enabled AI co-pilot for navigation, weather, traffic, and nearby places — built with Flask, Google Gemini, and LangChain.
+
+![Autonomous Driving Assistant screenshot](docs/app-screenshot.png)
 
 ## Features
 
-- Flask backend with a `/chatbot` API endpoint
-- Web UI for sending and receiving chat messages
-- In-memory conversation history for context across turns
-- CORS enabled for client-side requests
+- **Conversational AI** powered by Google Gemini with multi-turn memory
+- **Voice interaction** — speech-to-text input and text-to-speech replies
+- **GPS-aware responses** — uses device location for context (weather, traffic, nearby search)
+- **Real-time tools** — Google Maps directions, Places search, and OpenWeatherMap
+- **Light / dark mode** and selectable voice options in the UI
 
 ## Tech Stack
 
-- Python
-- Flask
-- Transformers (Hugging Face)
-- PyTorch
-
-## Project Structure
-
-```text
-flask-chatbot/
-├── app.py
-├── requirements.txt
-├── templates/
-│   └── index.html
-└── static/
-    ├── css/
-    └── script.js
-```
+- Python · Flask · LangChain (ReAct agent)
+- Google Gemini · Google Maps / Places / Geocoding APIs
+- gTTS · SpeechRecognition · HTML / JavaScript frontend
 
 ## Run Locally
 
@@ -39,32 +27,48 @@ git clone https://github.com/AmaniNajlaoui/flask-chatbot.git
 cd flask-chatbot
 ```
 
-2. Create and activate a virtual environment:
+2. Create a virtual environment and install dependencies:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-3. Install dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-4. Start the app:
+3. Set your API keys:
 
 ```bash
-python app.py
+export GEMINI_API_KEY="your_gemini_api_key"
+export GOOGLE_MAPS_API_KEY="your_google_maps_api_key"
+export WEATHER_API_KEY="your_openweathermap_api_key"
+export DEFAULT_LOCATION="Lille"
+```
+
+4. Start the server:
+
+```bash
+python server.py
 ```
 
 5. Open in your browser:
 
 ```text
-http://127.0.0.1:5000
+http://127.0.0.1:8000
 ```
 
-## Notes
+For a fixed demo location (e.g. Lille), add coordinates to the URL:
 
-- The conversation history is stored in memory (`conversation_history` in `app.py`) and resets when the server restarts.
-- As history grows, response generation can become slower due to longer prompts.
+```text
+http://127.0.0.1:8000/?lat=50.6292&lon=3.0573
+```
+
+## Example Prompts
+
+- "How is the weather?"
+- "What's the traffic like?"
+- "Find nearby restaurants"
+- "Take me to the nearest hospital"
+
+## License
+
+Research project — PhD work.
